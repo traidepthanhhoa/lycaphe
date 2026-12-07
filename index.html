@@ -364,16 +364,18 @@ input::placeholder{color:var(--mute)}
 
   // Tải ảnh QR (PNG)
   var dl=null;
-  if(window.claude&&claude.use){claude.use('downloads').then(function(d){dl=d;if(d)$('dlqr').hidden=false}).catch(function(){})}
+  if(window.claude&&claude.use){claude.use('downloads').then(function(d){dl=d;if(d)$('dlqr').hidden=false}).catch(function(){})}else{$('dlqr').hidden=false}
   $('dlqr').addEventListener('click',function(){
-    if(!dl||!lastQ) return;
+    if(!lastQ) return;
     var n=lastQ.getModuleCount(), s=12, m=4, cv=document.createElement('canvas');
     cv.width=cv.height=(n+m*2)*s;
     var cx=cv.getContext('2d'); cx.fillStyle='#fff'; cx.fillRect(0,0,cv.width,cv.height); cx.fillStyle='#000';
     for(var r=0;r<n;r++)for(var k=0;k<n;k++)if(lastQ.isDark(r,k))cx.fillRect((k+m)*s,(r+m)*s,s,s);
     cv.toBlob(function(b){
       if(!b) return;
-      dl.save({filename:'vietqr-'+$('ord').textContent.replace(/[^A-Za-z0-9]+/g,'-')+'.png',data:b})
+      var fn='vietqr-'+$('ord').textContent.replace(/[^A-Za-z0-9]+/g,'-')+'.png';
+      if(!dl){var u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);return}
+      dl.save({filename:fn,data:b})
         .then(function(){$('dlqr').textContent='Đã lưu ảnh QR'})
         .catch(function(e){if(!e||e.code!=='declined')$('dlqr').textContent='Không lưu được, hãy chụp màn hình'});
     },'image/png');

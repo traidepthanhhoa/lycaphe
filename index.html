@@ -337,11 +337,13 @@ h1 .w{display:inline-block;opacity:0;animation:wordin .85s cubic-bezier(.2,.8,.2
     <div class="total" id="total" hidden></div>
     <div class="live" id="live" hidden data-i="live">Cập nhật trực tiếp</div>
     <ul class="fans" id="fans"></ul>
+    <div class="note" id="loginBox" hidden><button class="ghost" id="login" type="button" data-i="login">🔑 Đăng nhập quản trị</button><div id="loginMsg"></div></div>
     <div class="admin" id="admin" hidden>
       <div class="lbl" data-i="adTitle">Thêm người ủng hộ (chỉ bạn thấy)</div>
       <div class="two"><input type="text" id="adName" maxlength="20" data-ip="adName" placeholder="Tên"><input type="number" id="adCups" min="1" max="999" value="1" aria-label="Số ly"></div>
       <input type="text" id="adMsg" maxlength="80" data-ip="adMsg" placeholder="Lời nhắn (không bắt buộc)">
       <button class="pay" id="adAdd" type="button" data-i="adAdd">Thêm vào danh sách</button>
+      <button class="ghost" id="logout" type="button" data-i="logout" style="margin-top:10px">Đăng xuất</button>
       <p class="note" id="adNote" data-i="adHelp">Đối chiếu sao kê theo mã CF… rồi thêm ở đây. Mọi người mở trang sẽ thấy ngay.</p>
     </div>
   </aside>
@@ -368,6 +370,9 @@ h1 .w{display:inline-block;opacity:0;animation:wordin .85s cubic-bezier(.2,.8,.2
   <div class="fhint" data-i="fhint">Lướt lên để xem món tiếp theo</div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
 (function(){
   var PRICE=25000, cups=1, lastQ=null, custom=0, MIN=10000, MAX=10000000;
@@ -375,6 +380,11 @@ h1 .w{display:inline-block;opacity:0;animation:wordin .85s cubic-bezier(.2,.8,.2
   var USD_PER_CUP=1;
   // Danh sách dự phòng khi trang không đọc được dữ liệu trực tiếp.
   var SUPPORTERS=[];
+  // ===== ĐĂNG NHẬP QUẢN TRỊ (Firebase) =====
+  // Dán cấu hình từ Firebase Console > Project settings > Your apps > Web app.
+  var FIREBASE={apiKey:'AIzaSyCEtW8Iw5Dvb3qmra2HxcRX6PgCazc5uh0',authDomain:'lycaphe-donate.firebaseapp.com',projectId:'lycaphe-donate',appId:'1:959608919704:web:20b28fa612b36f3304e2ed'};
+  // Email Google của bạn. Chỉ email này thấy ô quản trị.
+  var ADMIN_EMAIL='';
   var BANK={bin:'970454',name:'BVBank (Ngân hàng Bản Việt)',stk:'99ZP26232M67242839'};
 
   var T={vi:{
@@ -390,7 +400,7 @@ h1 .w{display:inline-block;opacity:0;animation:wordin .85s cubic-bezier(.2,.8,.2
     s1h:'Cà phê sữa đá', s1p:'Phin đậm, một lớp sữa đặc dưới đáy, nhiều đá.', s2h:'Bạc xỉu', s2p:'Nhiều sữa, ít cà phê. Ngọt dịu, hợp buổi chiều.',
     s3h:'Bánh mì', s3p:'Vỏ giòn, ruột mềm, kèm pate, rau và đồ chua.', s3r:'25.000₫ · 1 ổ', pick:'Chọn món này', fhint:'Lướt lên để xem món tiếp theo',
     adTitle:'Thêm người ủng hộ (chỉ bạn thấy)', adName:'Tên', adMsg:'Lời nhắn (không bắt buộc)', adAdd:'Thêm vào danh sách',
-    adHelp:'Đối chiếu sao kê theo mã CF… rồi thêm ở đây. Mọi người mở trang sẽ thấy ngay.', adFail:'Không lưu được, thử lại sau.', adDel:'Xoá',
+    adHelp:'Đối chiếu sao kê theo mã CF… rồi thêm ở đây. Mọi người mở trang sẽ thấy ngay.', adFail:'Không lưu được, thử lại sau.', adDel:'Xoá', login:'🔑 Đăng nhập quản trị', logout:'Đăng xuất', notAdmin:'Tài khoản này không có quyền quản trị.',
     send:'Gửi tặng ', viaPP:'Gửi tặng qua PayPal · $', noteQR:'Bước tiếp theo: quét mã QR để chuyển khoản. Tên bạn sẽ nằm trong nội dung chuyển khoản để mình nhận ra.',
     notePP:'Chuyển khoản: quét mã VietQR ở bước tiếp theo. Quốc tế: trả qua PayPal.', min:'Tối thiểu ', max:'Tối đa ', approx:function(c){return 'Cảm ơn bạn! Khoảng '+c+' ly cà phê.'},
     thanks:'Cảm ơn bạn', anon:'Ẩn danh', cupsU:' ly', empty:'Chưa có ai ủng hộ. Bạn có thể là người đầu tiên.',
@@ -410,7 +420,7 @@ h1 .w{display:inline-block;opacity:0;animation:wordin .85s cubic-bezier(.2,.8,.2
     s3h:'Bánh mì', s3p:'Crisp crust, soft inside, with pâté, herbs and pickles.', s3r:'25,000₫ · 1 loaf', pick:'Pick this',
     fhint:'Swipe up for the next item',
     adTitle:'Add a supporter (only you see this)', adName:'Name', adMsg:'Message (optional)', adAdd:'Add to list',
-    adHelp:'Match the CF… code in your bank statement, then add them here. Everyone sees it right away.', adFail:'Couldn’t save, try again later.', adDel:'Remove',
+    adHelp:'Match the CF… code in your bank statement, then add them here. Everyone sees it right away.', adFail:'Couldn’t save, try again later.', adDel:'Remove', login:'🔑 Admin sign-in', logout:'Sign out', notAdmin:'This account isn’t an admin.',
     send:'Send ', viaPP:'Send via PayPal · $', noteQR:'Next: scan the QR code to transfer. Your name goes in the transfer note so I can recognise you.',
     notePP:'Vietnamese bank: scan the VietQR next. International: pay with PayPal.', min:'Minimum ', max:'Maximum ', approx:function(c){return 'Thank you! That’s about '+c+' cups of coffee.'},
     thanks:'Thank you', anon:'Anonymous', cupsU:' cups', empty:'No supporters yet. You could be the first.',
@@ -556,7 +566,29 @@ h1 .w{display:inline-block;opacity:0;animation:wordin .85s cubic-bezier(.2,.8,.2
       },function(){});
       if(u) u.canEdit().then(function(ok){isAdmin=!!ok;$('admin').hidden=!ok;drawFans()}).catch(function(){});
     }).catch(function(){});
+  } else if(window.firebase&&FIREBASE.apiKey){
+    firebase.initializeApp(FIREBASE);
+    db=firebase.firestore(); var auth=firebase.auth();
+    db.collection('fans').orderBy('ts','desc').limit(60).onSnapshot(function(s){
+      live=s.docs.map(function(d){var x=d.data();return {id:d.id,name:String(x.name||''),cups:+x.cups||1,msg:String(x.msg||'')}});
+      $('live').hidden=false; drawFans();
+    },function(){});
+    // Nút đăng nhập chỉ hiện khi mở trang với #admin ở cuối link
+    function showLogin(){$('loginBox').hidden=!(location.hash==='#admin'&&!isAdmin)}
+    addEventListener('hashchange',showLogin); showLogin();
+    $('login').addEventListener('click',function(){
+      $('loginMsg').textContent='';
+      auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(function(e){$('loginMsg').textContent=e&&e.message||''});
+    });
+    $('logout').addEventListener('click',function(){auth.signOut()});
+    auth.onAuthStateChanged(function(u){
+      isAdmin=!!(u&&ADMIN_EMAIL&&u.email&&u.email.toLowerCase()===ADMIN_EMAIL.toLowerCase());
+      $('admin').hidden=!isAdmin; showLogin();
+      if(u&&!isAdmin){$('loginMsg').textContent=L('notAdmin');auth.signOut()}
+      drawFans();
+    });
   }
+  if(!(window.firebase&&FIREBASE.apiKey)) $('logout').hidden=true;
   $('adAdd').addEventListener('click',function(){
     if(!db) return;
     var nm=$('adName').value.trim().slice(0,20), c=Math.max(1,Math.min(999,parseInt($('adCups').value,10)||1)), msg=$('adMsg').value.trim().slice(0,80), btn=this;

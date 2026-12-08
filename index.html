@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mời một ly cà phê</title>
+<meta name="claude:search" content="Trang ủng hộ kiểu ‘mời một ly cà phê’ với phin cà phê sữa đá hoạt hình. Người xem chọn số ly hoặc nhập số tiền rồi quét mã VietQR hay trả qua PayPal. Có danh sách người ủng hộ cập nhật trực tiếp và nút chuyển tiếng Việt/tiếng Anh. Giống Buy Me a Coffee hoặc Ko-fi.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet">
@@ -29,6 +30,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.6 "Be Vietna
 .wrap{max-width:1080px;margin:0 auto;padding:32px 24px 72px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:56px;align-items:start}
 .who{display:flex;align-items:center;gap:12px;color:var(--mute);font-size:.9rem}
 .avatar{width:44px;height:44px;border-radius:50%;background:var(--amber);color:var(--amber-ink);display:grid;place-items:center;font:700 1.05rem "Fraunces",serif}
+.lang{margin-left:auto;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:6px 12px;font:600 .8rem "Be Vietnam Pro",sans-serif;cursor:pointer;letter-spacing:.04em}
+.lang b{color:var(--amber)}
 h1{font:700 clamp(2.2rem,5vw,3.6rem)/1.05 "Fraunces",serif;letter-spacing:-.02em;margin:28px 0 16px;max-width:14ch}
 .lead{color:var(--mute);max-width:46ch;margin:0 0 32px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px}
@@ -44,7 +47,7 @@ label,.lbl{display:block;font-weight:600;font-size:.9rem;margin:0 0 8px}
 .step{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;margin-left:auto}
 .step button{width:40px;height:40px;border:0;background:none;color:var(--ink);font-size:1.2rem;cursor:pointer;border-radius:50%}
 .step output{min-width:44px;text-align:center;font-weight:600}
-input[type=text]{width:100%;background:transparent;border:1px solid var(--line);border-radius:12px;color:var(--ink);padding:12px 14px;font:inherit;margin-bottom:20px}
+input[type=text],input[type=number]{width:100%;background:transparent;border:1px solid var(--line);border-radius:12px;color:var(--ink);padding:12px 14px;font:inherit;margin-bottom:20px}
 input::placeholder{color:var(--mute)}
 .pay{width:100%;border:0;border-radius:14px;padding:16px;background:var(--amber);color:var(--amber-ink);font:600 1.05rem "Be Vietnam Pro",sans-serif;cursor:pointer;transition:transform .15s,filter .2s}
 .pay:hover{filter:brightness(1.08)}
@@ -77,11 +80,23 @@ input::placeholder{color:var(--mute)}
 .amtnote.err{color:#e0735f}
 .pay:disabled{opacity:.5;cursor:not-allowed;filter:grayscale(.4)}
 .fans{list-style:none;margin:12px 0 0;padding:0;text-align:left;border-top:1px solid var(--line)}
-.fans li{padding:14px 0;border-bottom:1px solid var(--line);font-size:.92rem}
+.fans li{padding:14px 0;border-bottom:1px solid var(--line);font-size:.92rem;position:relative}
 .fans b{font-weight:600}
 .fans span{color:var(--mute);display:block}
-.fans:empty::before{content:"Chưa có ai ủng hộ. Bạn có thể là người đầu tiên.";display:block;padding:14px 0;color:var(--mute);font-size:.92rem}
+.fans:empty::before{content:attr(data-empty);display:block;padding:14px 0;color:var(--mute);font-size:.92rem}
+.fans .del{position:absolute;right:0;top:12px;border:1px solid var(--line);background:none;color:var(--mute);border-radius:999px;width:28px;height:28px;cursor:pointer}
+.live{display:inline-flex;align-items:center;gap:6px;font-size:.75rem;color:var(--pandan);margin-top:14px}
+.live::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--pandan);animation:halo 2s ease-in-out infinite}
+.admin{margin-top:18px;padding:16px;border:1px dashed var(--line);border-radius:16px;text-align:left}
+.admin[hidden]{display:none}
+.admin .lbl{color:var(--amber)}
+.admin input{margin-bottom:10px;padding:10px 12px}
+.admin .two{display:grid;grid-template-columns:1fr 90px;gap:8px}
+.admin .pay{padding:12px;font-size:.95rem}
+.admin .note{text-align:left}
 .qrbox{text-align:center}
+.wallets{font-size:.8rem;color:var(--mute);margin:-6px 0 18px}
+.wallets b{color:var(--ink);font-weight:600}
 .qrwrap{background:#fff;border-radius:16px;padding:14px;width:min(100%,260px);margin:12px auto 18px;position:relative;overflow:hidden}
 .qrwrap::before{content:"";position:absolute;left:0;right:0;top:-50px;height:50px;pointer-events:none;background:linear-gradient(to bottom,rgba(24,197,216,0),rgba(24,197,216,.4));border-bottom:2px solid rgba(24,215,235,.95);box-shadow:0 8px 20px rgba(24,215,235,.55);animation:qrscan 2.4s ease-in-out infinite}
 @keyframes qrscan{0%{top:-50px;opacity:0}12%{opacity:1}88%{opacity:1}100%{top:100%;opacity:0}}
@@ -213,63 +228,64 @@ h1 .w{display:inline-block;opacity:0;animation:wordin .85s cubic-bezier(.2,.8,.2
 <div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
 <main class="wrap">
   <section>
-    <div class="who"><div class="avatar" aria-hidden="true">03</div><span>Phuc03 · website tổng hợp executor</span></div>
-    <h1>Mời mình một ly cà phê sữa đá</h1>
-    <p class="lead">Các công cụ của mình luôn miễn phí. Nếu chúng giúp ích cho bạn, một ly cà phê sẽ giúp mình làm vài video đêm nay.</p>
+    <div class="who"><div class="avatar" aria-hidden="true">03</div><span data-i="who">Phuc03 · website tổng hợp executor</span><button type="button" class="lang" id="lang" aria-label="Đổi ngôn ngữ / Switch language"><b>VI</b> · EN</button></div>
+    <h1 data-i="h1">Mời mình một ly cà phê sữa đá</h1>
+    <p class="lead" data-i="lead">Các công cụ của mình luôn miễn phí. Nếu chúng giúp ích cho bạn, một ly cà phê sẽ giúp mình làm vài video đêm nay.</p>
 
     <div class="card" id="card">
       <form id="form" novalidate>
-        <button type="button" class="ghost" id="openFeed" style="margin-bottom:16px">▶ Lướt xem món</button>
-        <div class="lbl" id="lblCups">Hôm nay bạn gọi gì?</div>
+        <button type="button" class="ghost" id="openFeed" style="margin-bottom:16px" data-i="feedBtn">▶ Lướt xem món</button>
+        <div class="lbl" id="lblCups" data-i="lblCups">Hôm nay bạn gọi gì?</div>
         <div class="row" role="group" aria-labelledby="lblCups">
-          <button type="button" class="chip" data-n="1" aria-pressed="true"><b>Cà phê sữa đá</b><small>25.000₫ · 1 ly</small></button>
-          <button type="button" class="chip" data-n="2" aria-pressed="false"><b>Bạc xỉu + bánh</b><small>50.000₫ · 2 ly</small></button>
-          <button type="button" class="chip" data-n="4" aria-pressed="false"><b>Cả bàn làm việc</b><small>100.000₫ · 4 ly</small></button>
+          <button type="button" class="chip" data-n="1" aria-pressed="true"><b data-i="c1b">Cà phê sữa đá</b><small data-i="c1s">25.000₫ · 1 ly</small></button>
+          <button type="button" class="chip" data-n="2" aria-pressed="false"><b data-i="c2b">Bạc xỉu + bánh</b><small data-i="c2s">50.000₫ · 2 ly</small></button>
+          <button type="button" class="chip" data-n="4" aria-pressed="false"><b data-i="c3b">Cả bàn làm việc</b><small data-i="c3s">100.000₫ · 4 ly</small></button>
           <div class="step">
-            <button type="button" id="minus" aria-label="Giảm một ly">−</button>
+            <button type="button" id="minus" aria-label="−1">−</button>
             <output id="num" aria-live="polite">1</output>
-            <button type="button" id="plus" aria-label="Thêm một ly">+</button>
+            <button type="button" id="plus" aria-label="+1">+</button>
           </div>
         </div>
-        <label for="amt">Hoặc nhập số tiền khác</label>
-        <div class="amtbox"><input type="text" id="amt" inputmode="numeric" placeholder="Ví dụ 70.000" autocomplete="off"><span>₫</span></div>
+        <label for="amt" data-i="amtLbl">Hoặc nhập số tiền khác</label>
+        <div class="amtbox"><input type="text" id="amt" inputmode="numeric" placeholder="Ví dụ 70.000" data-ip="amtPh" autocomplete="off"><span>₫</span></div>
         <div class="amtnote" id="amtnote" aria-live="polite"></div>
-        <label for="name">Tên của bạn</label>
-        <input type="text" id="name" maxlength="10" placeholder="Tên ngắn, để trống nếu muốn ẩn danh" autocomplete="name">
+        <label for="name" data-i="nameLbl">Tên của bạn</label>
+        <input type="text" id="name" maxlength="10" placeholder="Tên ngắn, để trống nếu muốn ẩn danh" data-ip="namePh" autocomplete="name">
         <button class="pay" id="pay" type="submit">Gửi tặng 25.000₫</button>
-        <div class="or" id="or" hidden>hoặc</div>
+        <div class="or" id="or" hidden data-i="or">hoặc</div>
         <button class="pp" id="pp" type="button" hidden>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#003087" d="M7.1 21.5H3.6a.5.5 0 0 1-.5-.6L5.7 3.6a.9.9 0 0 1 .9-.8h6.5c3.1 0 5 1.7 4.6 4.2-.5 3.2-2.9 4.9-6.2 4.9H9.2a.9.9 0 0 0-.9.8l-1.2 8.8z"/><path fill="#009cde" d="M19.4 8.2c-.5 3.2-3 4.9-6.2 4.9h-1.6a.9.9 0 0 0-.9.8l-1 6.7a.5.5 0 0 0 .5.6h3.3c.4 0 .8-.3.9-.7l.7-4.6c.1-.4.4-.7.9-.7h.6c3 0 5-1.6 5.5-4.4.2-1.4 0-2.5-.8-3.3-.3-.3-.6-.5-.9-.7.1.3.1.7 0 1z"/></svg>
           <span id="ppLbl">Gửi tặng qua PayPal</span>
         </button>
-        <p class="note" id="payNote">Bước tiếp theo: quét mã QR để chuyển khoản. Tên bạn sẽ nằm trong nội dung chuyển khoản để mình nhận ra.</p>
+        <p class="note" id="payNote"></p>
       </form>
       <div class="qrbox" id="qrbox" hidden>
-        <div class="lbl">Quét mã để chuyển <span id="qrAmt"></span></div>
-        <div class="qrwrap"><div id="qr" role="img" aria-label="Mã VietQR"></div></div>
-        <button class="ghost" id="dlqr" type="button" hidden style="margin:0 0 18px">⬇ Tải ảnh QR</button>
+        <div class="lbl"><span data-i="qrLbl">Quét mã để chuyển</span> <span id="qrAmt"></span></div>
+        <div class="qrwrap"><div id="qr" role="img" aria-label="VietQR"></div></div>
+        <p class="wallets" data-i="wallets">Quét được bằng <b>MoMo</b>, <b>ZaloPay</b>, <b>ShopeePay</b> và mọi app ngân hàng</p>
+        <button class="ghost" id="dlqr" type="button" hidden style="margin:0 0 18px" data-i="dlqr">⬇ Tải ảnh QR</button>
         <dl class="bank">
-          <dt>Người nhận</dt><dd>TRUONG THANH LONG</dd>
-          <dt>Ngân hàng</dt><dd id="bkName"></dd>
-          <dt>Số tài khoản</dt><dd><span id="stk"></span><button type="button" class="cp" data-c="stk">Sao chép</button></dd>
-          <dt>Nội dung</dt><dd><span id="ord"></span><button type="button" class="cp" data-c="ord">Sao chép</button></dd>
+          <dt data-i="dtRec">Người nhận</dt><dd>TRUONG THANH LONG</dd>
+          <dt data-i="dtBank">Ngân hàng</dt><dd id="bkName"></dd>
+          <dt data-i="dtAcct">Số tài khoản</dt><dd><span id="stk"></span><button type="button" class="cp" data-c="stk" data-i="cp">Sao chép</button></dd>
+          <dt data-i="dtMemo">Nội dung</dt><dd><span id="ord"></span><button type="button" class="cp" data-c="ord" data-i="cp">Sao chép</button></dd>
         </dl>
-        <button class="pay" id="paid" type="button">Tôi đã chuyển tiền</button>
-        <button class="ghost" id="back" type="button">Quay lại</button>
-        <p class="note">Giữ nguyên nội dung chuyển khoản. Mình sẽ đối chiếu và thêm tên bạn vào danh sách.</p>
+        <button class="pay" id="paid" type="button" data-i="paid">Tôi đã chuyển tiền</button>
+        <button class="ghost" id="back" type="button" data-i="back">Quay lại</button>
+        <p class="note" data-i="qrNote">Giữ nguyên nội dung chuyển khoản. Mình sẽ đối chiếu và thêm tên bạn vào danh sách.</p>
       </div>
       <div class="done" id="done" hidden>
         <svg class="chk" viewBox="0 0 52 52" width="72" height="72" aria-hidden="true"><circle cx="26" cy="26" r="23" fill="none" stroke="var(--pandan)" stroke-width="3"/><path d="M15 27l8 8 15-17" fill="none" stroke="var(--pandan)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <h2 id="thanks">Cảm ơn bạn!</h2>
-        <p>Ly cà phê của bạn đã được pha xong và đang trên đường tới bàn làm việc của mình.</p>
-        <button class="ghost" id="again" type="button">Mời thêm một ly</button>
+        <p data-i="doneP">Ly cà phê của bạn đã được pha xong và đang trên đường tới bàn làm việc của mình.</p>
+        <button class="ghost" id="again" type="button" data-i="again">Mời thêm một ly</button>
       </div>
     </div>
   </section>
 
-  <aside class="stage" aria-label="Ly cà phê phin">
-    <button class="snd" id="snd" type="button" aria-pressed="false" aria-label="Bật âm thanh">🔇</button>
-    <svg viewBox="0 -30 300 410" role="img" aria-label="Phin cà phê đang nhỏ giọt vào ly">
+  <aside class="stage" aria-label="Phin">
+    <button class="snd" id="snd" type="button" aria-pressed="false" aria-label="Sound">🔇</button>
+    <svg viewBox="0 -30 300 410" role="img" aria-label="Phin">
       <defs>
         <clipPath id="g"><path d="M72 150 L91 333 Q92 344 103 344 H197 Q208 344 209 333 L228 150 Z"/></clipPath>
         <linearGradient id="cof" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a4b25"/><stop offset=".6" stop-color="#3a1c0d"/><stop offset="1" stop-color="#1f0e06"/></linearGradient>
@@ -317,44 +333,95 @@ h1 .w{display:inline-block;opacity:0;animation:wordin .85s cubic-bezier(.2,.8,.2
       <circle class="bead" style="animation-delay:-2.4s" cx="213" cy="240" r="1.8" fill="#fff"/>
       <circle class="bead" style="animation-delay:-4.6s" cx="92" cy="262" r="1.6" fill="#fff"/>
     </svg>
-    <div class="count"><span id="big">1</span><small>ly cà phê</small></div>
+    <div class="count"><span id="big">1</span><small data-i="unit">ly cà phê</small></div>
     <div class="total" id="total" hidden></div>
-    <ul class="fans" id="fans" aria-label="Những người đã ủng hộ"></ul>
+    <div class="live" id="live" hidden data-i="live">Cập nhật trực tiếp</div>
+    <ul class="fans" id="fans"></ul>
+    <div class="admin" id="admin" hidden>
+      <div class="lbl" data-i="adTitle">Thêm người ủng hộ (chỉ bạn thấy)</div>
+      <div class="two"><input type="text" id="adName" maxlength="20" data-ip="adName" placeholder="Tên"><input type="number" id="adCups" min="1" max="999" value="1" aria-label="Số ly"></div>
+      <input type="text" id="adMsg" maxlength="80" data-ip="adMsg" placeholder="Lời nhắn (không bắt buộc)">
+      <button class="pay" id="adAdd" type="button" data-i="adAdd">Thêm vào danh sách</button>
+      <p class="note" id="adNote" data-i="adHelp">Đối chiếu sao kê theo mã CF… rồi thêm ở đây. Mọi người mở trang sẽ thấy ngay.</p>
+    </div>
   </aside>
 </main>
 
-<div class="feed" id="feed" hidden role="dialog" aria-label="Xem món">
-  <button class="fclose" id="fclose" type="button" aria-label="Đóng">✕</button>
+<div class="feed" id="feed" hidden role="dialog" aria-label="Menu">
+  <button class="fclose" id="fclose" type="button" aria-label="✕">✕</button>
   <div class="fcount" id="fcount">1 / 3</div>
   <section class="slide">
-    <svg viewBox="0 0 200 240" role="img" aria-label="Ly cà phê sữa đá"><ellipse cx="100" cy="222" rx="66" ry="7" fill="#000" opacity=".3"/><defs><clipPath id="gc"><path d="M40 40 L55 205 Q56 214 66 214 H134 Q144 214 145 205 L160 40 Z"/></clipPath></defs><g clip-path="url(#gc)"><rect x="30" y="40" width="140" height="180" fill="#3a1c0d"/><rect x="30" y="170" width="140" height="50" fill="#f0e2c6"/><rect x="62" y="58" width="34" height="34" rx="7" fill="#fff" fill-opacity=".25"/><rect x="104" y="84" width="30" height="30" rx="7" fill="#fff" fill-opacity="0.2"/></g><path d="M40 40 L55 205 Q56 214 66 214 H134 Q144 214 145 205 L160 40" fill="none" stroke="var(--glass-line)" stroke-width="3"/><ellipse cx="100" cy="40" rx="60" ry="6" fill="none" stroke="var(--glass-line)" stroke-width="2"/><path d="M52 62 L62 190" stroke="#fff" stroke-opacity=".42" stroke-width="5" stroke-linecap="round"/><path d="M146 70 L141 150" stroke="#fff" stroke-opacity=".2" stroke-width="3" stroke-linecap="round"/><path d="M122 -14 L106 128" stroke="#f1ebdd" stroke-width="7" stroke-linecap="round"/><path d="M122 -14 L106 128" stroke="#c0432f" stroke-width="7" stroke-dasharray="6 10" stroke-linecap="butt" opacity=".85"/><circle cx="70" cy="110" r="2.4" fill="#fff" opacity=".5"/><circle cx="138" cy="96" r="2" fill="#fff" opacity=".45"/><circle cx="66" cy="150" r="1.8" fill="#fff" opacity=".4"/></svg>
-    <h2>Cà phê sữa đá</h2><p>Phin đậm, một lớp sữa đặc dưới đáy, nhiều đá.</p><div class="price">25.000₫ · 1 ly</div>
-    <button class="pay pick" type="button" data-n="1">Chọn món này</button>
+    <svg viewBox="0 0 200 240" role="img" aria-label="Cà phê sữa đá"><ellipse cx="100" cy="222" rx="66" ry="7" fill="#000" opacity=".3"/><defs><clipPath id="gc"><path d="M40 40 L55 205 Q56 214 66 214 H134 Q144 214 145 205 L160 40 Z"/></clipPath></defs><g clip-path="url(#gc)"><rect x="30" y="40" width="140" height="180" fill="#3a1c0d"/><rect x="30" y="170" width="140" height="50" fill="#f0e2c6"/><rect x="62" y="58" width="34" height="34" rx="7" fill="#fff" fill-opacity=".25"/><rect x="104" y="84" width="30" height="30" rx="7" fill="#fff" fill-opacity="0.2"/></g><path d="M40 40 L55 205 Q56 214 66 214 H134 Q144 214 145 205 L160 40" fill="none" stroke="var(--glass-line)" stroke-width="3"/><ellipse cx="100" cy="40" rx="60" ry="6" fill="none" stroke="var(--glass-line)" stroke-width="2"/><path d="M52 62 L62 190" stroke="#fff" stroke-opacity=".42" stroke-width="5" stroke-linecap="round"/><path d="M146 70 L141 150" stroke="#fff" stroke-opacity=".2" stroke-width="3" stroke-linecap="round"/><path d="M122 -14 L106 128" stroke="#f1ebdd" stroke-width="7" stroke-linecap="round"/><path d="M122 -14 L106 128" stroke="#c0432f" stroke-width="7" stroke-dasharray="6 10" stroke-linecap="butt" opacity=".85"/><circle cx="70" cy="110" r="2.4" fill="#fff" opacity=".5"/><circle cx="138" cy="96" r="2" fill="#fff" opacity=".45"/><circle cx="66" cy="150" r="1.8" fill="#fff" opacity=".4"/></svg>
+    <h2 data-i="s1h">Cà phê sữa đá</h2><p data-i="s1p">Phin đậm, một lớp sữa đặc dưới đáy, nhiều đá.</p><div class="price" data-i="c1s">25.000₫ · 1 ly</div>
+    <button class="pay pick" type="button" data-n="1" data-i="pick">Chọn món này</button>
   </section>
   <section class="slide">
-    <svg viewBox="0 0 200 240" role="img" aria-label="Ly bạc xỉu"><ellipse cx="100" cy="222" rx="66" ry="7" fill="#000" opacity=".3"/><g clip-path="url(#gc)"><rect x="30" y="40" width="140" height="180" fill="#efe0c0"/><path d="M30 40 H170 V92 Q150 106 130 92 T90 92 T50 92 T30 92 Z" fill="#8a4b25"/><rect x="64" y="112" width="34" height="34" rx="7" fill="#fff" fill-opacity=".45"/><rect x="106" y="142" width="30" height="30" rx="7" fill="#fff" fill-opacity=".4"/></g><path d="M40 40 L55 205 Q56 214 66 214 H134 Q144 214 145 205 L160 40" fill="none" stroke="var(--glass-line)" stroke-width="3"/><ellipse cx="100" cy="40" rx="60" ry="6" fill="none" stroke="var(--glass-line)" stroke-width="2"/><path d="M52 62 L62 190" stroke="#fff" stroke-opacity=".5" stroke-width="5" stroke-linecap="round"/><path d="M146 70 L141 150" stroke="#fff" stroke-opacity=".25" stroke-width="3" stroke-linecap="round"/><path d="M78 38 q22 -10 44 0" fill="none" stroke="#f6e9cf" stroke-width="4" stroke-linecap="round" opacity=".8"/><path d="M118 -14 L98 128" stroke="#f1ebdd" stroke-width="7" stroke-linecap="round"/><circle cx="72" cy="170" r="2.4" fill="#fff" opacity=".6"/><circle cx="134" cy="186" r="2" fill="#fff" opacity=".5"/></svg>
-    <h2>Bạc xỉu</h2><p>Nhiều sữa, ít cà phê. Ngọt dịu, hợp buổi chiều.</p><div class="price">25.000₫ · 1 ly</div>
-    <button class="pay pick" type="button" data-n="1">Chọn món này</button>
+    <svg viewBox="0 0 200 240" role="img" aria-label="Bạc xỉu"><ellipse cx="100" cy="222" rx="66" ry="7" fill="#000" opacity=".3"/><g clip-path="url(#gc)"><rect x="30" y="40" width="140" height="180" fill="#efe0c0"/><path d="M30 40 H170 V92 Q150 106 130 92 T90 92 T50 92 T30 92 Z" fill="#8a4b25"/><rect x="64" y="112" width="34" height="34" rx="7" fill="#fff" fill-opacity=".45"/><rect x="106" y="142" width="30" height="30" rx="7" fill="#fff" fill-opacity=".4"/></g><path d="M40 40 L55 205 Q56 214 66 214 H134 Q144 214 145 205 L160 40" fill="none" stroke="var(--glass-line)" stroke-width="3"/><ellipse cx="100" cy="40" rx="60" ry="6" fill="none" stroke="var(--glass-line)" stroke-width="2"/><path d="M52 62 L62 190" stroke="#fff" stroke-opacity=".5" stroke-width="5" stroke-linecap="round"/><path d="M146 70 L141 150" stroke="#fff" stroke-opacity=".25" stroke-width="3" stroke-linecap="round"/><path d="M78 38 q22 -10 44 0" fill="none" stroke="#f6e9cf" stroke-width="4" stroke-linecap="round" opacity=".8"/><path d="M118 -14 L98 128" stroke="#f1ebdd" stroke-width="7" stroke-linecap="round"/><circle cx="72" cy="170" r="2.4" fill="#fff" opacity=".6"/><circle cx="134" cy="186" r="2" fill="#fff" opacity=".5"/></svg>
+    <h2 data-i="s2h">Bạc xỉu</h2><p data-i="s2p">Nhiều sữa, ít cà phê. Ngọt dịu, hợp buổi chiều.</p><div class="price" data-i="c1s">25.000₫ · 1 ly</div>
+    <button class="pay pick" type="button" data-n="1" data-i="pick">Chọn món này</button>
   </section>
   <section class="slide">
-    <svg viewBox="0 0 240 160" role="img" aria-label="Ổ bánh mì"><ellipse cx="122" cy="146" rx="100" ry="8" fill="#000" opacity=".28"/><path d="M20 100 Q10 60 60 45 L190 30 Q235 35 225 80 Q215 125 170 130 L60 135 Q25 138 20 100Z" fill="#d9a05b"/><path d="M45 58 q18 -14 36 0 t36 -4 t36 -4 t36 -2" fill="none" stroke="#6bbf59" stroke-width="9" stroke-linecap="round"/><path d="M60 72 H200" stroke="#e79a9a" stroke-width="7" stroke-linecap="round"/><circle cx="80" cy="84" r="4" fill="#f08a2e"/><circle cx="120" cy="82" r="4" fill="#f08a2e"/><circle cx="160" cy="80" r="4" fill="#f08a2e"/><path d="M55 105 q40 8 80 0 M120 112 q40 6 70 -4" fill="none" stroke="#f3d9a4" stroke-width="4" stroke-linecap="round" opacity=".7"/><path d="M40 70 Q60 52 110 48" fill="none" stroke="#fff3d6" stroke-opacity=".5" stroke-width="5" stroke-linecap="round"/><circle cx="96" cy="62" r="3.4" fill="#d94a38"/><circle cx="150" cy="60" r="3.4" fill="#d94a38"/><circle cx="186" cy="56" r="3" fill="#d94a38"/><path d="M70 100 l4 -3 M104 106 l4 -3 M146 104 l4 -3 M182 98 l4 -3" stroke="#9a6428" stroke-width="3" stroke-linecap="round"/></svg>
-    <h2>Bánh mì</h2><p>Vỏ giòn, ruột mềm, kèm pate, rau và đồ chua.</p><div class="price">25.000₫ · 1 ly</div>
-    <button class="pay pick" type="button" data-n="1">Chọn món này</button>
+    <svg viewBox="0 0 240 160" role="img" aria-label="Bánh mì"><ellipse cx="122" cy="146" rx="100" ry="8" fill="#000" opacity=".28"/><path d="M20 100 Q10 60 60 45 L190 30 Q235 35 225 80 Q215 125 170 130 L60 135 Q25 138 20 100Z" fill="#d9a05b"/><path d="M45 58 q18 -14 36 0 t36 -4 t36 -4 t36 -2" fill="none" stroke="#6bbf59" stroke-width="9" stroke-linecap="round"/><path d="M60 72 H200" stroke="#e79a9a" stroke-width="7" stroke-linecap="round"/><circle cx="80" cy="84" r="4" fill="#f08a2e"/><circle cx="120" cy="82" r="4" fill="#f08a2e"/><circle cx="160" cy="80" r="4" fill="#f08a2e"/><path d="M55 105 q40 8 80 0 M120 112 q40 6 70 -4" fill="none" stroke="#f3d9a4" stroke-width="4" stroke-linecap="round" opacity=".7"/><path d="M40 70 Q60 52 110 48" fill="none" stroke="#fff3d6" stroke-opacity=".5" stroke-width="5" stroke-linecap="round"/><circle cx="96" cy="62" r="3.4" fill="#d94a38"/><circle cx="150" cy="60" r="3.4" fill="#d94a38"/><circle cx="186" cy="56" r="3" fill="#d94a38"/><path d="M70 100 l4 -3 M104 106 l4 -3 M146 104 l4 -3 M182 98 l4 -3" stroke="#9a6428" stroke-width="3" stroke-linecap="round"/></svg>
+    <h2 data-i="s3h">Bánh mì</h2><p data-i="s3p">Vỏ giòn, ruột mềm, kèm pate, rau và đồ chua.</p><div class="price" data-i="s3r">25.000₫ · 1 ổ</div>
+    <button class="pay pick" type="button" data-n="1" data-i="pick">Chọn món này</button>
   </section>
-  <div class="fhint">Lướt lên để xem món tiếp theo</div>
+  <div class="fhint" data-i="fhint">Lướt lên để xem món tiếp theo</div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script>
 (function(){
   var PRICE=25000, cups=1, lastQ=null, custom=0, MIN=10000, MAX=10000000;
-  // PayPal.me: phần sau paypal.me/. Để trống thì nút PayPal bị ẩn.
   var PAYPAL_USER='truonggrai';
-  // 25.000₫ ≈ 1 USD. Chỉnh nếu muốn.
   var USD_PER_CUP=1;
-  // Danh sách người ủng hộ đã được đối chiếu. Mỗi mục: {name:"Tên",cups:3,msg:"Lời nhắn"}
+  // Danh sách dự phòng khi trang không đọc được dữ liệu trực tiếp.
   var SUPPORTERS=[];
-  // BIN 970454 = Ngân hàng Bản Việt (BVBank). Hãy quét thử bằng app ngân hàng trước khi chia sẻ.
   var BANK={bin:'970454',name:'BVBank (Ngân hàng Bản Việt)',stk:'99ZP26232M67242839'};
+
+  var T={vi:{
+    who:'Phuc03 · website tổng hợp executor', h1:'Mời mình một ly cà phê sữa đá',
+    lead:'Các công cụ của mình luôn miễn phí. Nếu chúng giúp ích cho bạn, một ly cà phê sẽ giúp mình làm vài video đêm nay.',
+    feedBtn:'▶ Lướt xem món', lblCups:'Hôm nay bạn gọi gì?',
+    c1b:'Cà phê sữa đá', c1s:'25.000₫ · 1 ly', c2b:'Bạc xỉu + bánh', c2s:'50.000₫ · 2 ly', c3b:'Cả bàn làm việc', c3s:'100.000₫ · 4 ly',
+    amtLbl:'Hoặc nhập số tiền khác', amtPh:'Ví dụ 70.000', nameLbl:'Tên của bạn', namePh:'Tên ngắn, để trống nếu muốn ẩn danh', or:'hoặc',
+    qrLbl:'Quét mã để chuyển', wallets:'Quét được bằng <b>MoMo</b>, <b>ZaloPay</b>, <b>ShopeePay</b> và mọi app ngân hàng',
+    dlqr:'⬇ Tải ảnh QR', dtRec:'Người nhận', dtBank:'Ngân hàng', dtAcct:'Số tài khoản', dtMemo:'Nội dung', cp:'Sao chép', copied:'Đã chép', cpFail:'Không chép được',
+    paid:'Tôi đã chuyển tiền', back:'Quay lại', qrNote:'Giữ nguyên nội dung chuyển khoản. Mình sẽ đối chiếu và thêm tên bạn vào danh sách.',
+    doneP:'Ly cà phê của bạn đã được pha xong và đang trên đường tới bàn làm việc của mình.', again:'Mời thêm một ly', unit:'ly cà phê', live:'Cập nhật trực tiếp',
+    s1h:'Cà phê sữa đá', s1p:'Phin đậm, một lớp sữa đặc dưới đáy, nhiều đá.', s2h:'Bạc xỉu', s2p:'Nhiều sữa, ít cà phê. Ngọt dịu, hợp buổi chiều.',
+    s3h:'Bánh mì', s3p:'Vỏ giòn, ruột mềm, kèm pate, rau và đồ chua.', s3r:'25.000₫ · 1 ổ', pick:'Chọn món này', fhint:'Lướt lên để xem món tiếp theo',
+    adTitle:'Thêm người ủng hộ (chỉ bạn thấy)', adName:'Tên', adMsg:'Lời nhắn (không bắt buộc)', adAdd:'Thêm vào danh sách',
+    adHelp:'Đối chiếu sao kê theo mã CF… rồi thêm ở đây. Mọi người mở trang sẽ thấy ngay.', adFail:'Không lưu được, thử lại sau.', adDel:'Xoá',
+    send:'Gửi tặng ', viaPP:'Gửi tặng qua PayPal · $', noteQR:'Bước tiếp theo: quét mã QR để chuyển khoản. Tên bạn sẽ nằm trong nội dung chuyển khoản để mình nhận ra.',
+    notePP:'Chuyển khoản: quét mã VietQR ở bước tiếp theo. Quốc tế: trả qua PayPal.', min:'Tối thiểu ', max:'Tối đa ', approx:function(c){return 'Cảm ơn bạn! Khoảng '+c+' ly cà phê.'},
+    thanks:'Cảm ơn bạn', anon:'Ẩn danh', cupsU:' ly', empty:'Chưa có ai ủng hộ. Bạn có thể là người đầu tiên.',
+    total:function(t,n){return 'Đã có '+t+' ly cà phê từ '+n+' người'}, qrFail:'Không tải được mã QR. Hãy chuyển khoản theo thông tin bên dưới.',
+    saved:'Đã lưu ảnh QR', saveFail:'Không lưu được, hãy chụp màn hình', title:'Mời một ly cà phê'
+  },en:{
+    who:'Phuc03 · executor hub website', h1:'Buy me an iced Vietnamese coffee',
+    lead:'My tools are always free. If they helped you, a coffee keeps me going through tonight’s videos.',
+    feedBtn:'▶ Browse the menu', lblCups:'What are you having today?',
+    c1b:'Iced milk coffee', c1s:'25,000₫ · 1 cup', c2b:'Bạc xỉu + snack', c2s:'50,000₫ · 2 cups', c3b:'Coffee for the desk', c3s:'100,000₫ · 4 cups',
+    amtLbl:'Or enter another amount', amtPh:'e.g. 70,000', nameLbl:'Your name', namePh:'Short name, leave empty to stay anonymous', or:'or',
+    qrLbl:'Scan to send', wallets:'Works with <b>MoMo</b>, <b>ZaloPay</b>, <b>ShopeePay</b> and any Vietnamese banking app',
+    dlqr:'⬇ Save QR image', dtRec:'Recipient', dtBank:'Bank', dtAcct:'Account no.', dtMemo:'Transfer note', cp:'Copy', copied:'Copied', cpFail:'Couldn’t copy',
+    paid:'I’ve sent it', back:'Back', qrNote:'Keep the transfer note as is. I’ll match it and add your name to the list.',
+    doneP:'Your coffee is brewed and on its way to my desk.', again:'Buy another one', unit:'cups of coffee', live:'Live updates',
+    s1h:'Iced milk coffee', s1p:'Strong phin drip over condensed milk and lots of ice.', s2h:'Bạc xỉu', s2p:'Mostly milk, a little coffee. Mellow and sweet, great for afternoons.',
+    s3h:'Bánh mì', s3p:'Crisp crust, soft inside, with pâté, herbs and pickles.', s3r:'25,000₫ · 1 loaf', pick:'Pick this',
+    fhint:'Swipe up for the next item',
+    adTitle:'Add a supporter (only you see this)', adName:'Name', adMsg:'Message (optional)', adAdd:'Add to list',
+    adHelp:'Match the CF… code in your bank statement, then add them here. Everyone sees it right away.', adFail:'Couldn’t save, try again later.', adDel:'Remove',
+    send:'Send ', viaPP:'Send via PayPal · $', noteQR:'Next: scan the QR code to transfer. Your name goes in the transfer note so I can recognise you.',
+    notePP:'Vietnamese bank: scan the VietQR next. International: pay with PayPal.', min:'Minimum ', max:'Maximum ', approx:function(c){return 'Thank you! That’s about '+c+' cups of coffee.'},
+    thanks:'Thank you', anon:'Anonymous', cupsU:' cups', empty:'No supporters yet. You could be the first.',
+    total:function(t,n){return t+' cups of coffee from '+n+(n===1?' person':' people')}, qrFail:'Couldn’t load the QR code. Please transfer using the details below.',
+    saved:'QR image saved', saveFail:'Couldn’t save, please take a screenshot', title:'Buy me a coffee'
+  }};
+  var lang='vi';
+  try{lang=localStorage.getItem('lang')||((navigator.language||'vi').slice(0,2)==='vi'?'vi':'en')}catch(e){}
+  if(!T[lang]) lang='vi';
+  function L(k){return T[lang][k]}
+
   function tlv(id,v){var l=String(v.length);return id+(l.length<2?'0'+l:l)+v}
   function crc(s){var c=0xFFFF;for(var i=0;i<s.length;i++){c^=s.charCodeAt(i)<<8;for(var j=0;j<8;j++)c=(c&0x8000)?((c<<1)^0x1021):(c<<1);c&=0xFFFF}return ('0000'+c.toString(16).toUpperCase()).slice(-4)}
   function vietqr(amount,info){
@@ -368,13 +435,10 @@ h1 .w{display:inline-block;opacity:0;animation:wordin .85s cubic-bezier(.2,.8,.2
   var $=function(id){return document.getElementById(id)};
   var liq=$('liq'), svg=document.querySelector('.stage svg');
   var chips=[].slice.call(document.querySelectorAll('.chip'));
-  var fmt=function(n){return n.toLocaleString('vi-VN')+'₫'};
+  var fmt=function(n){return n.toLocaleString(lang==='vi'?'vi-VN':'en-US')+'₫'};
 
   var ppUser=PAYPAL_USER.replace(/^.*paypal\.me\//i,'').replace(/[^A-Za-z0-9._-]/g,'');
-  if(ppUser){
-    $('pp').hidden=false; $('or').hidden=false;
-    $('payNote').textContent='Chuyển khoản: quét mã VietQR ở bước tiếp theo. Quốc tế: trả qua PayPal.';
-  }
+  if(ppUser){$('pp').hidden=false; $('or').hidden=false}
   function usd(){return Math.max(1,Math.round(amountVal()/PRICE*USD_PER_CUP*100)/100)}
 
   function level(n){
@@ -386,23 +450,25 @@ h1 .w{display:inline-block;opacity:0;animation:wordin .85s cubic-bezier(.2,.8,.2
   }
   function render(){
     $('num').textContent=cups; $('big').textContent=cups; var bg=$('big'); bg.classList.remove('bump'); void bg.offsetWidth; bg.classList.add('bump');
-    $('pay').textContent='Gửi tặng '+fmt(amountVal()); $('pay').disabled=!!custom&&(custom<MIN||custom>MAX); $('pp').disabled=$('pay').disabled; $('ppLbl').textContent='Gửi tặng qua PayPal · $'+usd();
+    $('pay').textContent=L('send')+fmt(amountVal()); $('pay').disabled=!!custom&&(custom<MIN||custom>MAX); $('pp').disabled=$('pay').disabled; $('ppLbl').textContent=L('viaPP')+usd();
     chips.forEach(function(c){c.setAttribute('aria-pressed',String(!custom&&+c.dataset.n===cups))});
     level(cups);
   }
   function amountVal(){return custom||cups*PRICE}
   function note(t,err){var el=$('amtnote');el.textContent=t;el.classList.toggle('err',!!err)}
+  function amtNote(){
+    var v=custom; if(!v){note('');return}
+    if(v<MIN) note(L('min')+fmt(MIN),true);
+    else if(v>MAX) note(L('max')+fmt(MAX),true);
+    else note(L('approx')((v/PRICE).toFixed(1).replace('.0','')));
+  }
   function set(n){custom=0;$('amt').value='';note('');cups=Math.max(1,Math.min(20,n));render()}
   $('amt').addEventListener('input',function(){
     var v=parseInt(this.value.replace(/\D/g,'').slice(0,9),10)||0;
-    this.value=v?v.toLocaleString('vi-VN'):'';
+    this.value=v?v.toLocaleString(lang==='vi'?'vi-VN':'en-US'):'';
     custom=v;
-    if(!v){note('');render();return}
-    cups=Math.max(1,Math.min(20,Math.round(v/PRICE)));
-    if(v<MIN) note('Tối thiểu '+fmt(MIN),true);
-    else if(v>MAX) note('Tối đa '+fmt(MAX),true);
-    else note('Cảm ơn bạn! Khoảng '+(v/PRICE).toFixed(1).replace('.0','')+' ly cà phê.');
-    render();
+    if(v) cups=Math.max(1,Math.min(20,Math.round(v/PRICE)));
+    amtNote(); render();
   });
 
   chips.forEach(function(c){c.addEventListener('click',function(){set(+c.dataset.n)})});
@@ -424,63 +490,90 @@ h1 .w{display:inline-block;opacity:0;animation:wordin .85s cubic-bezier(.2,.8,.2
       anim.onfinish=(function(el){return function(){el.remove()}})(b);
     }
   }
+  function thank(){var n=$('name').value.trim();$('thanks').textContent=L('thanks')+(n?', '+n:'')+'!'}
 
+  var qrAmount=0;
   $('form').addEventListener('submit',function(e){
     e.preventDefault();
     if(custom&&(custom<MIN||custom>MAX)){$('amt').focus();return}
     var amt=amountVal(), nm=ascii($('name').value), order=orderCode()+(nm?' '+nm:''), box=$('qr');
-    $('qrAmt').textContent=fmt(amt); $('stk').textContent=BANK.stk; $('ord').textContent=order; $('bkName').textContent=BANK.name;
+    qrAmount=amt; $('qrAmt').textContent=fmt(amt); $('stk').textContent=BANK.stk; $('ord').textContent=order; $('bkName').textContent=BANK.name;
     if(window.qrcode){
       var q=qrcode(0,'M'); q.addData(vietqr(amt,order)); q.make(); lastQ=q; box.innerHTML=q.createSvgTag(4,0);
-    } else { box.textContent='Không tải được mã QR. Hãy chuyển khoản theo thông tin bên dưới.'; }
+    } else { box.textContent=L('qrFail'); }
     $('form').hidden=true; $('qrbox').hidden=false;
   });
   $('pp').addEventListener('click',function(){
     if(!ppUser||$('pp').disabled) return;
     window.open('https://www.paypal.me/'+encodeURIComponent(ppUser)+'/'+usd()+'USD','_blank','noopener');
-    var n=$('name').value.trim();
-    $('thanks').textContent='Cảm ơn bạn'+(n?', '+n:'')+'!';
-    $('form').hidden=true; $('done').hidden=false; level(6); burst(); ting();
+    thank(); $('form').hidden=true; $('done').hidden=false; level(6); burst(); ting();
   });
   $('back').addEventListener('click',function(){$('qrbox').hidden=true;$('form').hidden=false});
   [].forEach.call(document.querySelectorAll('.cp'),function(b){
     b.addEventListener('click',function(){
       var t=$(b.dataset.c).textContent;
-      try{navigator.clipboard.writeText(t).then(function(){b.textContent='Đã chép'},function(){b.textContent='Không chép được'})}catch(x){b.textContent='Không chép được'}
-      setTimeout(function(){b.textContent='Sao chép'},1500);
+      try{navigator.clipboard.writeText(t).then(function(){b.textContent=L('copied')},function(){b.textContent=L('cpFail')})}catch(x){b.textContent=L('cpFail')}
+      setTimeout(function(){b.textContent=L('cp')},1500);
     });
   });
   $('paid').addEventListener('click',function(){
-    var n=$('name').value.trim();
-    $('thanks').textContent='Cảm ơn bạn'+(n?', '+n:'')+'!';
-    $('qrbox').hidden=true; $('done').hidden=false; level(6); burst(); ting();
+    thank(); $('qrbox').hidden=true; $('done').hidden=false; level(6); burst(); ting();
   });
   $('again').addEventListener('click',function(){
     $('done').hidden=true; $('form').hidden=false; render();
   });
 
-  // Danh sách người ủng hộ (tĩnh, do chủ trang cập nhật)
-  var fansEl=$('fans');
-  SUPPORTERS.forEach(function(g){
-    var li=document.createElement('li'), b=document.createElement('b');
-    b.textContent=(g.name||'Ẩn danh')+' · '+(+g.cups||1)+' ly';
-    li.appendChild(b);
-    if(g.msg){var s=document.createElement('span'); s.textContent=g.msg; li.appendChild(s)}
-    li.style.animationDelay=(.6+fansEl.children.length*.1)+'s'; fansEl.appendChild(li);
-  });
-  if(SUPPORTERS.length){
-    var t=SUPPORTERS.reduce(function(a,g){return a+(+g.cups||0)},0);
-    $('total').hidden=false; $('total').textContent='Đã có '+t+' ly cà phê từ '+SUPPORTERS.length+' người';
+  // Người ủng hộ: dữ liệu trực tiếp (db) nếu có, nếu không dùng SUPPORTERS
+  var fansEl=$('fans'), live=null, db=null, isAdmin=false;
+  function drawFans(){
+    var list=live||SUPPORTERS;
+    fansEl.setAttribute('data-empty',L('empty'));
+    fansEl.textContent='';
+    list.forEach(function(g,i){
+      var li=document.createElement('li'), b=document.createElement('b');
+      b.textContent=(g.name||L('anon'))+' · '+(+g.cups||1)+L('cupsU');
+      li.appendChild(b);
+      if(g.msg){var s=document.createElement('span'); s.textContent=g.msg; li.appendChild(s)}
+      if(isAdmin&&g.id){
+        var x=document.createElement('button'); x.type='button'; x.className='del'; x.textContent='✕'; x.setAttribute('aria-label',L('adDel'));
+        x.addEventListener('click',function(){db.collection('fans').doc(g.id).delete().catch(function(){$('adNote').textContent=L('adFail')})});
+        li.appendChild(x);
+      }
+      li.style.animationDelay=(Math.min(i,8)*.06)+'s'; fansEl.appendChild(li);
+    });
+    if(list.length){
+      var t=list.reduce(function(a,g){return a+(+g.cups||0)},0);
+      $('total').hidden=false; $('total').textContent=L('total')(t,list.length);
+    } else $('total').hidden=true;
   }
+  drawFans();
+  if(window.claude&&claude.use){
+    Promise.all([claude.use('db'),claude.use('user')]).then(function(r){
+      db=r[0]; var u=r[1]; if(!db) return;
+      db.collection('fans').orderBy('ts','desc').limit(60).onSnapshot(function(s){
+        live=s.docs.map(function(d){var x=d.data();return {id:d.id,name:String(x.name||''),cups:+x.cups||1,msg:String(x.msg||'')}});
+        $('live').hidden=false; drawFans();
+      },function(){});
+      if(u) u.canEdit().then(function(ok){isAdmin=!!ok;$('admin').hidden=!ok;drawFans()}).catch(function(){});
+    }).catch(function(){});
+  }
+  $('adAdd').addEventListener('click',function(){
+    if(!db) return;
+    var nm=$('adName').value.trim().slice(0,20), c=Math.max(1,Math.min(999,parseInt($('adCups').value,10)||1)), msg=$('adMsg').value.trim().slice(0,80), btn=this;
+    btn.disabled=true;
+    db.collection('fans').add({name:nm,cups:c,msg:msg,ts:Date.now()}).then(function(){
+      $('adName').value=''; $('adMsg').value=''; $('adCups').value='1'; $('adNote').textContent=L('adHelp');
+    }).catch(function(){$('adNote').textContent=L('adFail')}).then(function(){btn.disabled=false});
+  });
 
   // Lướt xem món kiểu TikTok
-  var feed=$('feed');
-  function openFeed(){feed.hidden=false;feed.scrollTop=0;$('fcount').textContent='1 / 3';document.body.style.overflow='hidden';$('fclose').focus()}
+  var feed=$('feed'), nSlides=document.querySelectorAll('.slide').length;
+  function openFeed(){feed.hidden=false;feed.scrollTop=0;$('fcount').textContent='1 / '+nSlides;document.body.style.overflow='hidden';$('fclose').focus()}
   function closeFeed(){feed.hidden=true;document.body.style.overflow=''}
   $('openFeed').addEventListener('click',openFeed);
   $('fclose').addEventListener('click',closeFeed);
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!feed.hidden)closeFeed()});
-  feed.addEventListener('scroll',function(){var i=Math.round(feed.scrollTop/feed.clientHeight)+1;$('fcount').textContent=i+' / 3'});
+  feed.addEventListener('scroll',function(){var i=Math.round(feed.scrollTop/feed.clientHeight)+1;$('fcount').textContent=i+' / '+nSlides});
   [].forEach.call(document.querySelectorAll('.pick'),function(b){
     b.addEventListener('click',function(){set(+b.dataset.n);closeFeed();$('card').scrollIntoView({behavior:'smooth',block:'center'})});
   });
@@ -499,12 +592,12 @@ h1 .w{display:inline-block;opacity:0;animation:wordin .85s cubic-bezier(.2,.8,.2
       var fn='vietqr-'+$('ord').textContent.replace(/[^A-Za-z0-9]+/g,'-')+'.png';
       if(!dl){var u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);return}
       dl.save({filename:fn,data:b})
-        .then(function(){$('dlqr').textContent='Đã lưu ảnh QR'})
-        .catch(function(e){if(!e||e.code!=='declined')$('dlqr').textContent='Không lưu được, hãy chụp màn hình'});
+        .then(function(){$('dlqr').textContent=L('saved')})
+        .catch(function(e){if(!e||e.code!=='declined')$('dlqr').textContent=L('saveFail')});
     },'image/png');
   });
 
-  // Hiệu ứng: hạt thơm, nghiêng theo con trỏ, hiện dần từng trang món
+  // Hiệu ứng
   var calm=matchMedia('(prefers-reduced-motion:reduce)').matches, stg=document.querySelector('.stage');
   if(!calm){
     for(var mi=0;mi<14;mi++){var mo=document.createElement('i'); mo.className='mote'; mo.style.left=(30+Math.random()*40)+'%'; mo.style.setProperty('--dx',((Math.random()-.5)*90)+'px'); mo.style.animationDelay=(-Math.random()*6)+'s'; mo.style.animationDuration=(4.5+Math.random()*3)+'s'; stg.appendChild(mo)}
@@ -518,7 +611,7 @@ h1 .w{display:inline-block;opacity:0;animation:wordin .85s cubic-bezier(.2,.8,.2
     [].forEach.call(document.querySelectorAll('.slide'),function(s){io.observe(s)});
   } else {[].forEach.call(document.querySelectorAll('.slide'),function(s){s.classList.add('in')})}
 
-  // Âm thanh "ting" khi hoàn tất (mặc định tắt)
+  // Âm thanh
   var ac=null, soundOn=false;
   function ting(){
     if(!soundOn||!ac) return;
@@ -539,16 +632,39 @@ h1 .w{display:inline-block;opacity:0;animation:wordin .85s cubic-bezier(.2,.8,.2
     if(soundOn&&!ac){try{ac=new (window.AudioContext||window.webkitAudioContext)()}catch(e){soundOn=false}}
     if(ac&&ac.state==='suspended') ac.resume();
     this.setAttribute('aria-pressed',String(soundOn));
-    this.setAttribute('aria-label',soundOn?'Tắt âm thanh':'Bật âm thanh');
     this.textContent=soundOn?'🔊':'🔇';
     if(soundOn) ting();
   });
 
   // Tiêu đề hiện từng chữ
-  var h1=document.querySelector('h1'), h1t=h1.textContent.trim();
-  h1.setAttribute('aria-label',h1t); h1.textContent='';
-  h1t.split(/\s+/).forEach(function(w,i){var s=document.createElement('span');s.className='w';s.setAttribute('aria-hidden','true');s.textContent=w;s.style.animationDelay=(.15+i*.09)+'s';h1.appendChild(s);h1.appendChild(document.createTextNode(' '))});
-  // Gợn sóng khi bấm và đèn rọi theo con trỏ trên thẻ
+  var h1=document.querySelector('h1');
+  function splitH1(txt){
+    h1.setAttribute('aria-label',txt); h1.textContent='';
+    txt.split(/\s+/).forEach(function(w,i){var s=document.createElement('span');s.className='w';s.setAttribute('aria-hidden','true');s.textContent=w;s.style.animationDelay=(.15+i*.09)+'s';h1.appendChild(s);h1.appendChild(document.createTextNode(' '))});
+  }
+
+  // Áp dụng ngôn ngữ
+  function applyLang(){
+    document.documentElement.lang=lang; document.title=L('title');
+    [].forEach.call(document.querySelectorAll('[data-i]'),function(el){
+      var k=el.getAttribute('data-i'); if(k==='h1') return;
+      if(k==='wallets') el.innerHTML=L(k); else el.textContent=L(k);
+    });
+    [].forEach.call(document.querySelectorAll('[data-ip]'),function(el){el.placeholder=L(el.getAttribute('data-ip'))});
+    splitH1(L('h1'));
+    $('lang').innerHTML=lang==='vi'?'<b>VI</b> · EN':'VI · <b>EN</b>';
+    $('payNote').textContent=ppUser?L('notePP'):L('noteQR');
+    if(qrAmount) $('qrAmt').textContent=fmt(qrAmount);
+    if(custom) $('amt').value=custom.toLocaleString(lang==='vi'?'vi-VN':'en-US');
+    if(!$('done').hidden) thank();
+    amtNote(); drawFans(); render();
+  }
+  $('lang').addEventListener('click',function(){
+    lang=lang==='vi'?'en':'vi';
+    try{localStorage.setItem('lang',lang)}catch(e){}
+    applyLang();
+  });
+
   document.addEventListener('pointerdown',function(e){
     var bt=e.target.closest&&e.target.closest('.chip,.pay,.ghost,.pp'); if(!bt||calm) return;
     var r=bt.getBoundingClientRect(), d=Math.max(r.width,r.height)*2, sp=document.createElement('span');
@@ -558,6 +674,7 @@ h1 .w{display:inline-block;opacity:0;animation:wordin .85s cubic-bezier(.2,.8,.2
   var cardEl=$('card');
   cardEl.addEventListener('pointermove',function(e){var r=cardEl.getBoundingClientRect();cardEl.style.setProperty('--mx',(e.clientX-r.left)+'px');cardEl.style.setProperty('--my',(e.clientY-r.top)+'px')});
 
+  applyLang();
   requestAnimationFrame(function(){requestAnimationFrame(render)});
 })();
 </script>
